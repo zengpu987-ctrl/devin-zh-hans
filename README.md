@@ -118,3 +118,18 @@ cd ../webapp && ./apply.sh
 本项目代码与翻译数据：MIT（见 `LICENSE`）。
 `langpack/vendor/` 下的官方简体中文语言包来自 Microsoft，遵循其 MIT 许可
 （见 `langpack/vendor/LICENSE-MS-localization-packs.md`）。
+
+## 覆盖边界（细化版结论）
+
+实测过的界面：侧边栏、设置全部子栏目（个人资料/外观/通知/连接/分析等）、
+主界面导航与空态、命令面板、快捷键页、emoji 分类、表单校验提示。
+
+仍为英文的只有三类：
+
+1. **品牌/产品名**：Devin、Code、SWE 2.x、Ubuntu、Slack、Jira、MCP 等
+2. **用户数据**：用户名、邮箱、用户 ID、仓库名
+3. **服务端下发内容**：公告/推广卡片（来自 API，不在包体里）
+
+> 踩坑记录：把「所有单字」无差别替换会让内置 Web 应用加载失败（窗口空白）。
+> 因此单字只走 `webapp/single_words.json` 的白名单（35 个明确 UI 标签），
+> 词典替换只处理「多词」与白名单词。改这条规则前请先 `--dry-run` 并实测。

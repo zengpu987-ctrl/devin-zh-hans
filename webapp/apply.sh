@@ -8,6 +8,7 @@ pkill -f "Devin.app/Contents/MacOS/Devin" 2>/dev/null || true
 sleep 3
 echo "应用文案补丁"
 python3 "$HERE/patch3.py" --app "$APP" | tail -1
+python3 "$HERE/patch_single.py" --app "$APP" | tail -1
 python3 "$HERE/patch2.py" --app "$APP" | tail -1
 echo "重签"
 "$HERE/sign.sh" "$APP"
