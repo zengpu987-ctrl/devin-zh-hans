@@ -51,7 +51,11 @@ def main() -> int:
         print(f"已还原 {n} 个文件")
         return 0
 
-    pairs = json.loads((HERE / "pairs.json").read_text(encoding="utf-8"))
+    pairs_path = HERE / "pairs.json"
+    if not pairs_path.exists():
+        print("没有 pairs.json，跳过（由 build_pairs.py 生成）")
+        return 0
+    pairs = json.loads(pairs_path.read_text(encoding="utf-8"))
     mapping: dict[tuple[str, str], str] = {(k, en): sanitize(zh) for k, en, zh in pairs}
 
     total = 0

@@ -18,7 +18,8 @@ def main():
                 shutil.copyfile(src, assets/src.relative_to(BACKUP)); n+=1
             shutil.rmtree(BACKUP)
         print("还原", n); return 0
-    words = json.loads((HERE/"single_words.json").read_text())
+    sw = HERE/"single_words.json"
+    words = json.loads(sw.read_text()) if sw.exists() else {}
     V = re.compile(r'(?<=:)(["\'`])([A-Za-z][A-Za-z0-9_…\-]{1,40})\1')
     total=files=0
     for path in sorted(assets.glob("*.js")):

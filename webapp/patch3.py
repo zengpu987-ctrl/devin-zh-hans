@@ -97,7 +97,11 @@ def main() -> int:
         print(f"已还原 {n} 个文件")
         return 0
 
-    cache = json.loads((ROOT / "translations" / "dict.zh.json").read_text())
+    cache_path = ROOT / "translations" / "dict.zh.json"
+    if not cache_path.exists():
+        print("本机还没有词典：先运行 translations/translate.py 生成（需 DEEPSEEK_API_KEY）", file=sys.stderr)
+        return 1
+    cache = json.loads(cache_path.read_text())
     pairs = [(en, sanitize(zh)) for en, zh in cache.items() if usable(en, zh)]
     # 长的先替换，避免短串先命中把长串切开
     pairs.sort(key=lambda p: -len(p[0]))
