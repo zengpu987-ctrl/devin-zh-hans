@@ -1,4 +1,0 @@
-0000000000000000000000000000000000000000 f15081b8d4222bd8e97b87d0d2dc15c5f432f3b6 Zeng pu <zengpu987@gmail.com> 1796929684 +0800	commit (initial): Devin 中文汉化包 v1.0.0（适配 Devin 3.17.16 / 内核 1.141.2）
-f15081b8d4222bd8e97b87d0d2dc15c5f432f3b6 f15081b8d4222bd8e97b87d0d2dc15c5f432f3b6 Zeng pu <zengpu987@gmail.com> 1796929719 +0800	Branch: renamed refs/heads/main to refs/heads/main
-f15081b8d4222bd8e97b87d0d2dc15c5f432f3b6 1b24ec8f2a01f8e4270def6d769e2805755b34c0 Zeng pu <zengpu987@gmail.com> 1796931787 +0800	commit: 细化覆盖：设置子栏目、单字标签白名单；记录全量单字替换会破坏 Web 应用
-1b24ec8f2a01f8e4270def6d769e2805755b34c0 894399c2b17e86b893be09f457057ffb1b903c97 Zeng pu <zengpu987@gmail.com> 1796960556 +0800	commit: 改为安装维护服务模式：公开仓库只保留工具，译文成品不再分发；新增服务说明与定价

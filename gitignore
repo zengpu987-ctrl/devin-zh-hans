@@ -1,7 +1,0 @@
-__pycache__/
-*.pyc
-dist/
-backup*/
-.patched-version
-*.log
-.DS_Store
